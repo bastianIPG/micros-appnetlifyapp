@@ -1,0 +1,15 @@
+{
+  "name": "Micro Dichato ⇄ Concepción",
+  "short_name": "Micro Dichato",
+  "description": "Horarios de la micro Dichato ⇄ Concepción según tu ubicación",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1210",
+  "theme_color": "#0b1210",
+  "lang": "es-CL",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

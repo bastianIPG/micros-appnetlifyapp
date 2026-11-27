@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1210">
+  <meta name="description" content="Horarios de la micro Dichato ⇄ Concepción con tu ubicación">
+  <title>Micro Dichato ⇄ Concepción</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Micro Dichato">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-dir="dichato-concepcion">
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="" class="logo">
+      <div>
+        <h1>Micro Dichato</h1>
+        <p id="today" class="muted">—</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <div id="clock" class="clock">--:--</div>
+      <span id="dayBadge" class="badge">—</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- PRÓXIMA -->
+    <section id="view-next" class="view active">
+      <div class="dir-toggle">
+        <button class="dir-btn" data-dir="dichato-concepcion">Dichato → Conce</button>
+        <button class="dir-btn" data-dir="concepcion-dichato">Conce → Dichato</button>
+      </div>
+
+      <div id="locCard" class="card loc-card"></div>
+      <div id="hero" class="card hero"></div>
+
+      <h2 class="section-title">Siguientes</h2>
+      <ul id="upcoming" class="upcoming"></ul>
+    </section>
+
+    <!-- HORARIOS -->
+    <section id="view-schedule" class="view">
+      <div class="day-tabs" id="dayTabs">
+        <button data-day="laboral">Lun – Vie</button>
+        <button data-day="sabado">Sábado</button>
+        <button data-day="domingo">Dom / Festivo</button>
+      </div>
+      <div class="schedule-grid" id="scheduleGrid"></div>
+      <p class="muted small center" id="vigencia"></p>
+    </section>
+
+    <!-- MAPA -->
+    <section id="view-map" class="view">
+      <div class="card map-card"><div id="map"></div></div>
+      <p class="muted small center">Recorrido aproximado. Las horas de paso por cada sector son estimaciones.</p>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="view-settings" class="view">
+      <div class="card settings">
+        <h2>Ajustes</h2>
+
+        <label class="field">
+          <span>Duración del viaje Dichato ⇄ Concepción <b id="travelVal"></b></span>
+          <input type="range" id="travelMin" min="50" max="110" step="5">
+          <small class="muted">Se usa para estimar a qué hora pasa la micro por tu sector.</small>
+        </label>
+
+        <label class="field">
+          <span>Velocidad caminando <b id="walkVal"></b></span>
+          <input type="range" id="walkKmh" min="3" max="6.5" step="0.5">
+        </label>
+
+        <label class="field">
+          <span>Tipo de día para hoy</span>
+          <select id="dayOverride">
+            <option value="auto">Automático (detecta festivos)</option>
+            <option value="laboral">Lunes a viernes</option>
+            <option value="sabado">Sábado</option>
+            <option value="domingo">Domingo / festivo</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="card settings">
+        <h2>Instalar en tu celular</h2>
+        <p class="muted small"><b>iPhone (Safari):</b> botón Compartir → “Agregar a pantalla de inicio”.</p>
+        <p class="muted small"><b>Android (Chrome):</b> menú ⋮ → “Instalar app” o “Agregar a pantalla principal”.</p>
+        <p class="muted small">Funciona sin internet una vez abierta (excepto el mapa).</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button data-view="next" class="active">
+      <svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+      <span>Próxima</span>
+    </button>
+    <button data-view="schedule">
+      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+      <span>Horarios</span>
+    </button>
+    <button data-view="map">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span>Mapa</span>
+    </button>
+    <button data-view="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
